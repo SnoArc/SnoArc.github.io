@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek Shrestha – Software Engineer</title>
+<meta name="description" content="Portfolio of Abhishek Shrestha: games (Unity, C#, C++), AI tools and Revit BIM tools. Tokyo, Japan.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--text:#e8eaf0;--muted:#9aa3b2;--accent:#5eead4;--accent2:#818cf8}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--card:#fff;--line:#e3e6ec;--text:#161a22;--muted:#5b6475;--accent:#0f766e;--accent2:#4f46e5}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav nav{display:flex;align-items:center;gap:16px}
+.nav nav a{color:var(--muted);font-size:14px}
+.nav nav a:hover{color:var(--text);text-decoration:none}
+#lang{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:13px}
+.hero{padding:88px 0 56px}
+.hero small{color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.15;margin:10px 0 16px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:680px;color:var(--muted);font-size:18px}
+.btns,.contact{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:8px;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:15px}
+.btn.primary{background:var(--accent);color:#04201c;border-color:var(--accent)}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:26px;color:var(--accent)}
+.stat span{color:var(--muted);font-size:14px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.card .res{color:var(--accent);font-weight:600;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tl{border-left:2px solid var(--line);padding-left:22px;margin-left:6px}
+.job{position:relative;margin-bottom:30px}
+.job::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.job h3{margin:0;font-size:18px}
+.job .meta{color:var(--muted);font-size:14px;margin-bottom:8px}
+.job ul{margin:0;padding-left:18px;color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:20px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted)}
+details ul{color:var(--muted);font-size:14px;columns:2;column-gap:30px}
+@media(max-width:600px){details ul{columns:1}.nav nav{gap:10px}}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <b>Abhishek Shrestha</b>
+  <nav>
+    <a href="#ai" data-t="nav_ai"></a><a href="#projects" data-t="nav_projects"></a><a href="#bim" data-t="nav_bim"></a><a href="#experience" data-t="nav_exp"></a><a href="#skills" data-t="nav_skills"></a><a href="#contact" data-t="nav_contact"></a>
+    <button id="lang" aria-label="Language">日本語</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <small data-t="hero_tag"></small>
+  <h1 data-t="hero_h1"></h1>
+  <p data-t="hero_p"></p>
+  <div class="btns">
+    <a class="btn primary" href="#contact" data-t="cta"></a>
+    <a class="btn" href="https://www.linkedin.com/in/abhishek-shrestha-b19bb1147/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="stats" id="stats"></div>
+</div>
+
+<section id="ai"><h2 data-t="ai_h"></h2><p class="sub" data-t="ai_sub"></p><div class="grid" id="aiGrid"></div></section>
+<section id="projects"><h2 data-t="proj_h"></h2><p class="sub" data-t="proj_sub"></p><div class="grid" id="projGrid"></div></section>
+<section id="bim"><h2 data-t="bim_h"></h2><p class="sub" data-t="bim_sub"></p><div class="grid" id="bimGrid"></div></section>
+<section id="experience"><h2 data-t="exp_h"></h2><div class="tl" id="expList"></div></section>
+<section id="skills"><h2 data-t="skills_h"></h2><div class="grid" id="skillGrid"></div>
+  <details><summary data-t="edu_h"></summary><p id="eduText"></p><ul id="courses"></ul></details>
+</section>
+<section id="contact"><h2 data-t="contact_h"></h2><p class="sub" data-t="contact_p"></p>
+  <div class="contact">
+    <a class="btn primary" href="mailto:shresthaashu17@gmail.com">shresthaashu17@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/abhishek-shrestha-b19bb1147/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+</main>
+<footer>© <span id="y"></span> Abhishek Shrestha</footer>
+
+<script>
+const T = {
+en:{
+ nav_ai:"AI Tools",nav_bim:"BIM & CAD",nav_projects:"Projects",nav_exp:"Experience",nav_skills:"Skills",nav_contact:"Contact",
+ hero_tag:"Software Engineer · Tokyo, Japan",
+ hero_h1:"I build <span>games, AI tools &amp; BIM software</span>.",
+ hero_p:"Six years of development across games (Unity, C#, C++), Revit BIM plugins, and AI and image-processing tools in C++20 and Python. Former game team co-lead (9 people). JLPT N2.",
+ cta:"Get in touch",
+ stats:[["7+","educational games shipped"],["6","AI tools built"],["12","Revit BIM tools built"],["30×","faster grid detection"]],
+ ai_h:"AI Tools I Built",ai_sub:"In-house systems developed and deployed at Sanyu Kensetsu.",
+ ai:[
+  {t:"Drawing → Quantity Takeoff AI",d:"A custom U-Net detects walls, columns, slabs, doors and windows in PDF drawings. OCR reads scale, floor heights and tables. Outputs quantities following Japanese public estimation standards, an Excel estimate, and a 3D Revit model via Dynamo.",g:["Python","PyTorch (U-Net)","ONNX Runtime","OCR","Dynamo"]},
+  {t:"Rough-Estimate AI (LLM + RAG)",d:"Creates rough cost estimates from drawing PDFs. An LLM extracts building info, then prices per trade come from reference books, current unit prices and similar past projects, searched with RAG over books, regulations and 18 past cases.",g:["Claude / GPT API","RAG","Python"]},
+  {t:"AI Meeting Minutes",d:"Japanese Whisper fine-tuned with LoRA. Fully automatic: email received → transcription → LLM writes minutes (Word) → posted to SharePoint/Teams via Microsoft Graph.",g:["Whisper","LoRA","LLM API","Microsoft Graph"]},
+  {t:"Scan → CAD (DXF) Converter",res:"30× faster grid detection · memory 22 GB → 5.5 GB",d:"Converts scanned drawings into clean vector CAD: OCR text removal, line reconstruction and an AI wall model.",g:["C++20","OpenCV","PaddleOCR","Qt"]},
+  {t:"PDF → DXF Converter",d:"Converts vector PDF drawings into editable DXF, restoring text drawn as lines with OCR.",g:["Python","OCR","DXF"]},
+  {t:"File Search &amp; Database",d:"A multi-threaded indexer registers the company file server into SQLite, plus a desktop search app for employees.",g:["C++ / C#","SQLite","DuckDB","Qt"]}
+ ],
+ bim_h:"BIM &amp; CAD Software",bim_sub:"12 Revit tools in C# (Revit API) at Sanyu ATN, plus CAD conversion tools at Sanyu Kensetsu.",
+ bim:[
+  {t:"Rebar Automation (3 tools)",d:"Automatic column detection and rebar shape generation, automatic rebar connection, and a rebar editing tool.",g:["C#","Revit API"]},
+  {t:"Element Detection &amp; Classification (4 tools)",d:"Element detection and classification, automatic wall splitting and classification, composite wall creation, and custom Revit filters.",g:["C#","Revit API"]},
+  {t:"Verification &amp; Quantities (3 tools)",d:"Element clash detection, concrete and rebar quantity takeoff, and a crane planning tool.",g:["C#","Revit API"]},
+  {t:"Display &amp; Parameter Tools (2 tools)",d:"Highlight and coloring tool, and a Revit parameter control tool.",g:["C#","Revit API"]},
+  {t:"3D Revit Models from Drawings",d:"The takeoff AI generates a 3D Revit model from PDF drawings using Dynamo.",g:["Revit","Dynamo","Python"]},
+  {t:"CAD Conversion (DXF)",d:"Scan → CAD and PDF → DXF converters that turn drawings into clean, editable vector CAD.",g:["DXF","C++20","OpenCV","OCR"]}
+ ],
+ proj_h:"Games &amp; Other Projects",proj_sub:"Games built with C# and C++, and personal projects.",
+ proj:[
+  {t:"Educational Games (7+)",d:"Unity games for ChimpVine, written in C# and C++. Also built the backend and APIs, game database, standalone apps, launcher and licensing system.",g:["Unity","C#","C++","SQL"]},
+  {t:"Danson 360",d:"A 3D game. Core programmer and 3D modeler, with models made in Blender.",g:["Unity","C#","C++","Blender"]},
+  {t:"Tank Game",d:"A personal game project built with C++ and SFML.",g:["C++","SFML"]},
+  {t:"E-commerce Site",d:"A full e-commerce site built from scratch to learn web development.",g:["C# Blazor","Entity Framework Core"]}
+ ],
+ exp_h:"Experience",
+ exp:[
+  {t:"Systems Engineer — Sanyu Kensetsu Co., Ltd.",m:"May 2025 – Present · Hachioji, Tokyo",l:["Develop and roll out in-house systems and AI tools in C++20, C# and Python.","Built the takeoff AI, estimate AI, meeting-minutes AI, scan→CAD and PDF→DXF converters, and file search."]},
+  {t:"BIM Programmer — Sanyu ATN Co., Ltd.",m:"Apr 2024 – May 2025 · Hachioji, Tokyo",l:["Developed 12 Revit tools in C#: rebar automation, element classification, clash detection, quantity takeoff."]},
+  {t:"Game Development Lead (C# / C++) — ChimpVine",m:"Oct 2020 – Oct 2023 · Nepal",l:["Co-led the game team (9 people); shipped 7+ educational games in Unity.","Built backend/API, databases, standalone apps, launcher and licensing.","Mentored new hires, interviewed candidates, tracked progress (Agile/Scrum)."]},
+  {t:"System Administrator (IT Specialist) — Budha Subba Digital",m:"Nov 2016 – Jul 2020 · Nepal",l:["System and network administration."]}
+ ],
+ skills_h:"Skills",
+ skills:[["Languages",["C#","C++20","Python","SQL"]],["Game Development",["Unity","C#","C++","SFML","Blender","AR Foundation"]],["AI &amp; Vision",["PyTorch","U-Net","ONNX Runtime","OpenCV","PaddleOCR","Whisper/LoRA","LLM APIs","RAG"]],["BIM &amp; CAD",["Revit API","Dynamo","DXF"]],["Web &amp; Data",["ASP.NET / Blazor","Entity Framework Core","SQLite","DuckDB"]],["Other",["Qt","Microsoft Graph","Agile / Scrum"]]],
+ edu_h:"Education, languages &amp; courses (35 completed)",
+ edu:"<b>Education:</b> BSc (Hons) Computing (Software Engineering), University of Northampton via NAMI College, Nepal (2020).<br><b>Languages:</b> Nepali, English, Japanese (JLPT N2).",
+ contact_h:"Contact",contact_p:"Open to new opportunities, especially game development."
+},
+ja:{
+ nav_ai:"AIツール",nav_bim:"BIM・CAD",nav_projects:"制作物",nav_exp:"職務経歴",nav_skills:"スキル",nav_contact:"連絡先",
+ hero_tag:"ソフトウェアエンジニア · 東京",
+ hero_h1:"<span>ゲーム・AIツール・BIMソフト</span>を開発しています。",
+ hero_p:"ゲーム（Unity、C#、C++）、Revit向けBIMツール、C++20・PythonによるAI・画像処理ツールなど、6年の開発経験があります。ゲームチーム共同リーダー（9名）の経験あり。日本語能力試験N2。",
+ cta:"お問い合わせ",
+ stats:[["7本以上","教育用ゲームを開発"],["6種","AIツールを開発"],["12種","Revit BIMツールを開発"],["30倍","グリッド検出を高速化"]],
+ ai_h:"開発したAIツール",ai_sub:"三友建設で開発・導入した社内システムです。",
+ ai:[
+  {t:"建築図面→積算AI",d:"カスタムU-Netで、PDF図面から壁・柱・スラブ・ドア・窓を検出。OCRで縮尺・階高・表を読み取り、公共積算基準に沿った数量拾い出し、Excel積算書、DynamoによるRevit 3Dモデルを出力します。",g:["Python","PyTorch (U-Net)","ONNX Runtime","OCR","Dynamo"]},
+  {t:"概算見積AI（LLM＋RAG）",d:"図面PDFから概算見積を作成。LLMが建物情報を抽出し、参考書籍・最新の単価・過去の類似案件から工種ごとに価格を算出します。書籍・法令・過去案件18件をRAGで検索。",g:["Claude / GPT API","RAG","Python"]},
+  {t:"AI議事録",d:"日本語WhisperをLoRAでファインチューニング。メール受信→文字起こし→LLMで議事録（Word）作成→Microsoft Graph経由でSharePoint/Teamsへ投稿まで全自動です。",g:["Whisper","LoRA","LLM API","Microsoft Graph"]},
+  {t:"スキャン→CAD（DXF）変換",res:"グリッド検出30倍高速化・メモリ22GB→5.5GB",d:"スキャン図面をクリーンなベクターCADへ変換。OCRによる文字除去、線の再構成、AIによる壁モデルを実装。",g:["C++20","OpenCV","PaddleOCR","Qt"]},
+  {t:"PDF→DXF変換",d:"ベクターPDF図面を編集可能なDXFへ変換。線で描かれた文字をOCRで復元します。",g:["Python","OCR","DXF"]},
+  {t:"ファイル検索・データベース",d:"社内ファイルサーバーをSQLiteへ登録するマルチスレッドのインデクサと、社員向けデスクトップ検索アプリを開発。",g:["C++ / C#","SQLite","DuckDB","Qt"]}
+ ],
+ bim_h:"BIM・CADソフト",bim_sub:"三友ＡＴＮでC#（Revit API）によるRevitツール12種、三友建設でCAD変換ツールを開発しました。",
+ bim:[
+  {t:"配筋の自動化（3種）",d:"柱の自動検出と鉄筋形状の生成、鉄筋の自動接続、鉄筋の修正ツール。",g:["C#","Revit API"]},
+  {t:"要素の検出・分類（4種）",d:"要素の検出と分類、壁の自動分離と分類、複合壁の作成、Revitのカスタムフィルタ。",g:["C#","Revit API"]},
+  {t:"検証・数量算出（3種）",d:"要素の衝突検出、コンクリート・鉄筋の数量算出、クレーン調整ツール。",g:["C#","Revit API"]},
+  {t:"表示・パラメータ操作（2種）",d:"ハイライト・色付けツール、Revitパラメータ制御ツール。",g:["C#","Revit API"]},
+  {t:"図面からRevit 3Dモデル生成",d:"積算AIが、PDF図面からDynamo経由でRevitの3Dモデルを出力します。",g:["Revit","Dynamo","Python"]},
+  {t:"CAD変換（DXF）",d:"スキャン→CAD、PDF→DXFの変換ツール。図面をクリーンで編集可能なベクターCADへ変換します。",g:["DXF","C++20","OpenCV","OCR"]}
+ ],
+ proj_h:"ゲーム・その他の制作物",proj_sub:"C#とC++によるゲーム、個人開発です。",
+ proj:[
+  {t:"教育用ゲーム（7本以上）",d:"ChimpVineでUnityのゲームをC#とC++で開発。バックエンド・API、ゲームDB、スタンドアロンアプリ、ランチャー、ライセンスシステムも担当。",g:["Unity","C#","C++","SQL"]},
+  {t:"Danson 360",d:"3Dゲーム。コアプログラマー兼3Dモデラーとして、Blenderで3Dモデルも制作。",g:["Unity","C#","C++","Blender"]},
+  {t:"タンクゲーム",d:"C++とSFMLで開発した個人制作のゲーム。",g:["C++","SFML"]},
+  {t:"ECサイト",d:"Web開発の学習のため、ECサイトを一から開発。",g:["C# Blazor","Entity Framework Core"]}
+ ],
+ exp_h:"職務経歴",
+ exp:[
+  {t:"システムエンジニア — 三友建設株式会社",m:"2025年5月〜現在 · 東京都八王子市",l:["C++20、C#、Pythonで社内システム・AIツールを開発し、社内に展開。","積算AI、概算見積AI、AI議事録、スキャン→CAD・PDF→DXF変換、ファイル検索を開発。"]},
+  {t:"BIMプログラマー — 三友ＡＴＮ株式会社",m:"2024年4月〜2025年5月 · 東京都八王子市",l:["C#でRevitツール12種を開発：配筋の自動化、要素の分類、衝突検出、数量算出。"]},
+  {t:"ゲーム開発リード（C# / C++）— ChimpVine",m:"2020年10月〜2023年10月 · ネパール",l:["ゲームチーム共同リーダー（9名）。Unityで教育用ゲーム7本以上を開発。","バックエンド・API、DB、スタンドアロンアプリ、ランチャー、ライセンスを開発。","新入社員の指導、応募者の選考、進捗管理（アジャイル／スクラム）。"]},
+  {t:"システム管理者（ITスペシャリスト）— Budha Subba Digital",m:"2016年11月〜2020年7月 · ネパール",l:["システム管理・ネットワーク管理。"]}
+ ],
+ skills_h:"スキル",
+ skills:[["言語",["C#","C++20","Python","SQL"]],["ゲーム開発",["Unity","C#","C++","SFML","Blender","AR Foundation"]],["AI・画像処理",["PyTorch","U-Net","ONNX Runtime","OpenCV","PaddleOCR","Whisper/LoRA","LLM API","RAG"]],["BIM・CAD",["Revit API","Dynamo","DXF"]],["Web・データ",["ASP.NET / Blazor","Entity Framework Core","SQLite","DuckDB"]],["その他",["Qt","Microsoft Graph","アジャイル（スクラム）"]]],
+ edu_h:"学歴・語学・修了講座（35件）",
+ edu:"<b>学歴：</b>NAMI College（ネパール）／University of Northampton Computing (Software Engineering) 学士（Honors）、2020年卒業。<br><b>語学：</b>ネパール語、英語、日本語（JLPT N2）。",
+ contact_h:"連絡先",contact_p:"新しい機会を探しています。特にゲーム開発に興味があります。"
+}};
+const COURSES=["Machine Learning Specialization (Stanford & DeepLearning.AI)","Neural Networks and Deep Learning","Mathematics for Machine Learning and Data Science","Revit: Creating C# Plugins","BIM Foundations","Complete C# Unity Game Developer 2D","Build AR Apps with ARFoundation & Unity","Complete Blender Creator 3","Async Programming in C#","SQL Essential Training"];
+
+function detect(){
+  try{var s=localStorage.getItem('lang');if(s==='ja'||s==='en')return s}catch(e){}
+  var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  return (/^ja/i.test(l)||tz==='Asia/Tokyo')?'ja':'en';
+}
+var tags=a=>'<div class="tags">'+a.map(x=>'<span>'+x+'</span>').join('')+'</div>';
+var card=p=>'<div class="card"><h3>'+p.t+'</h3>'+(p.res?'<p class="res">'+p.res+'</p>':'')+'<p>'+p.d+'</p>'+tags(p.g)+'</div>';
+function render(lang){
+  var d=T[lang];
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=d[e.dataset.t]);
+  document.getElementById('stats').innerHTML=d.stats.map(s=>'<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('');
+  document.getElementById('aiGrid').innerHTML=d.ai.map(card).join('');
+  document.getElementById('bimGrid').innerHTML=d.bim.map(card).join('');
+  document.getElementById('projGrid').innerHTML=d.proj.map(card).join('');
+  document.getElementById('expList').innerHTML=d.exp.map(j=>'<div class="job"><h3>'+j.t+'</h3><div class="meta">'+j.m+'</div><ul>'+j.l.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
+  document.getElementById('skillGrid').innerHTML=d.skills.map(s=>'<div class="card"><h3>'+s[0]+'</h3>'+tags(s[1])+'</div>').join('');
+  document.getElementById('eduText').innerHTML=d.edu;
+  document.getElementById('courses').innerHTML=COURSES.map(c=>'<li>'+c+'</li>').join('');
+  document.getElementById('lang').textContent=lang==='ja'?'English':'日本語';
+  document.title=lang==='ja'?'アビシェク・シュレスタ – ソフトウェアエンジニア':'Abhishek Shrestha – Software Engineer';
+}
+var cur=detect();render(cur);
+document.getElementById('lang').onclick=function(){cur=cur==='ja'?'en':'ja';try{localStorage.setItem('lang',cur)}catch(e){}render(cur)};
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
