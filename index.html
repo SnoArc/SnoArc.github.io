@@ -16,7 +16,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 header.nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
 .nav nav{display:flex;align-items:center;gap:16px}
-.nav nav a{color:var(--muted);font-size:14px}
+.nav nav a{color:var(--muted);font-size:14px;white-space:nowrap}
 .nav nav a:hover{color:var(--text);text-decoration:none}
 .menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:36px;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
 .menu span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
@@ -59,7 +59,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted)}
 details ul{color:var(--muted);font-size:14px;columns:2;column-gap:30px}
-@media(max-width:760px){
+@media(max-width:960px){
  .menu{display:flex}
  .nav .links{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px}
  .nav .links.open{display:flex;align-items:stretch}
@@ -116,7 +116,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <script>
 const T = {
 en:{
- nav_ai:"AI Tools",nav_bim:"BIM & CAD",nav_projects:"Projects",nav_exp:"Experience",nav_skills:"Skills",nav_contact:"Contact",
+ nav_ai:"AI Tools",nav_bim:"BIM & CAD",nav_projects:"Games & Other Projects",nav_exp:"Experience",nav_skills:"Skills",nav_contact:"Contact",
  hero_tag:"Software Engineer · Tokyo, Japan",
  hero_h1:"I build <span>games, AI tools &amp; BIM software</span>.",
  hero_p:"Six years of development across games (Unity, C#, C++), Revit BIM plugins, and AI and image-processing tools in C++20 and Python. Former game team co-lead (9 people). JLPT N2.",
@@ -161,7 +161,7 @@ en:{
  contact_h:"Contact",contact_p:"Open to new opportunities, especially game development."
 },
 ja:{
- nav_ai:"AIツール",nav_bim:"BIM・CAD",nav_projects:"制作物",nav_exp:"職務経歴",nav_skills:"スキル",nav_contact:"連絡先",
+ nav_ai:"AIツール",nav_bim:"BIM・CAD",nav_projects:"ゲーム・その他",nav_exp:"職務経歴",nav_skills:"スキル",nav_contact:"連絡先",
  hero_tag:"ソフトウェアエンジニア · 東京",
  hero_h1:"<span>ゲーム・AIツール・BIMソフト</span>を開発しています。",
  hero_p:"ゲーム（Unity、C#、C++）、Revit向けBIMツール、C++20・PythonによるAI・画像処理ツールなど、6年の開発経験があります。ゲームチーム共同リーダー（9名）の経験あり。日本語能力試験N2。",
