@@ -18,6 +18,13 @@ header.nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,tran
 .nav nav{display:flex;align-items:center;gap:16px}
 .nav nav a{color:var(--muted);font-size:14px}
 .nav nav a:hover{color:var(--text);text-decoration:none}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:40px;height:36px;cursor:pointer;padding:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+.menu.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu.open span:nth-child(2){opacity:0}
+.menu.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav .links{display:flex;align-items:center;gap:16px}
+.actions{display:flex;align-items:center;gap:10px}
 #lang{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:13px}
 .hero{padding:88px 0 56px}
 .hero small{color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase}
@@ -52,7 +59,19 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted)}
 details ul{color:var(--muted);font-size:14px;columns:2;column-gap:30px}
-@media(max-width:600px){details ul{columns:1}.nav nav{gap:10px}}
+@media(max-width:760px){
+ .menu{display:flex}
+ .nav .links{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px}
+ .nav .links.open{display:flex;align-items:stretch}
+ .nav .links a{padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
+ .nav .links a:last-child{border-bottom:0}
+ .hero{padding:48px 0 32px}
+ section{padding:40px 0}
+ h2{font-size:24px}
+ .grid{grid-template-columns:1fr}
+ .btn{flex:1 1 auto;text-align:center}
+}
+@media(max-width:600px){details ul{columns:1}}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
 </style>
 </head>
@@ -61,8 +80,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <header class="nav"><div class="wrap">
   <b>Abhishek Shrestha</b>
   <nav>
-    <a href="#ai" data-t="nav_ai"></a><a href="#projects" data-t="nav_projects"></a><a href="#bim" data-t="nav_bim"></a><a href="#experience" data-t="nav_exp"></a><a href="#skills" data-t="nav_skills"></a><a href="#contact" data-t="nav_contact"></a>
-    <button id="lang" aria-label="Language">日本語</button>
+    <div class="links" id="links"><a href="#ai" data-t="nav_ai"></a><a href="#projects" data-t="nav_projects"></a><a href="#bim" data-t="nav_bim"></a><a href="#experience" data-t="nav_exp"></a><a href="#skills" data-t="nav_skills"></a><a href="#contact" data-t="nav_contact"></a></div>
+    <div class="actions"><button id="lang" aria-label="Language">日本語</button><button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button></div>
   </nav>
 </div></header>
 
@@ -213,6 +232,12 @@ function render(lang){
 }
 var cur=detect();render(cur);
 document.getElementById('lang').onclick=function(){cur=cur==='ja'?'en':'ja';try{localStorage.setItem('lang',cur)}catch(e){}render(cur)};
+(function(){var b=document.getElementById('menu'),l=document.getElementById('links');
+ function close(){b.classList.remove('open');l.classList.remove('open');b.setAttribute('aria-expanded','false')}
+ b.onclick=function(){var o=l.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+ l.addEventListener('click',function(e){if(e.target.tagName==='A')close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>
