@@ -187,7 +187,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
       gap: 64px;
-      align-items: end;
+      align-items: center;
       padding-top: 88px;
       padding-bottom: 80px;
     }
@@ -226,37 +226,71 @@
       margin-top: 28px;
     }
 
-    .stats {
-      margin: 0;
+    /* ---------- Project picker ---------- */
+    .pick {
+      display: block;
+      width: 100%;
+      padding: 7px 0 7px 18px;
+      background: none;
+      border: 0;
+      border-left: 3px solid var(--line);
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: left;
+      cursor: pointer;
+      transition: color .15s, border-color .15s, padding-left .15s;
     }
 
-    .stats div {
+    :lang(ja) .pick {
+      font-size: 23px;
+      line-height: 1.5;
+    }
+
+    .pick:hover {
+      color: var(--text);
+    }
+
+    .pick[aria-pressed="true"] {
+      padding-left: 28px;
+      border-left-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    /* All previews share one grid cell, so the layout never jumps */
+    .previews {
       display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 16px;
-      align-items: center;
-      padding: 12px 0;
+      margin-top: 22px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
     }
 
-    .stats dt {
-      order: 2;
+    .preview {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      grid-area: 1 / 1;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .preview.on {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .preview p {
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.45;
     }
 
-    .stats dd {
-      margin: 0;
-      font-family: var(--display);
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-
-    :lang(ja) .stats dd {
-      font-size: 26px;
+    .preview a {
+      font-weight: 600;
     }
 
     /* ---------- Sections ---------- */
@@ -316,6 +350,60 @@
     }
 
     /* ---------- Games ---------- */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .filters + .body {
+      margin-top: 20px;
+    }
+
+    .filters button {
+      min-height: 40px;
+      padding: 0 16px;
+      background: none;
+      border: 2px solid var(--line);
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      transition: border-color .15s;
+    }
+
+    .filters button:hover {
+      border-color: var(--yellow);
+    }
+
+    .filters button[aria-pressed="true"] {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #14181a;
+      font-weight: 600;
+    }
+
+    .game[hidden] {
+      display: none;
+    }
+
+    .game .tags .match {
+      background: var(--yellow);
+      color: #14181a;
+    }
+
+    /* Briefly marks the card opened from the project picker */
+    .game.flash {
+      animation: flash 1.6s ease-out;
+    }
+
+    @keyframes flash {
+      from {
+        border-color: var(--yellow);
+      }
+    }
+
     .games {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -672,13 +760,14 @@
           <a class="btn" href="#contact" data-t="nav_contact"></a>
         </div>
       </div>
-      <dl class="stats" id="stats"></dl>
+      <div id="picker" role="group" data-label="pick_label"></div>
     </div>
 
     <div class="wrap">
       <section id="games">
         <h2 data-t="games_h"></h2>
         <p class="sub" data-t="games_sub"></p>
+        <div class="filters" id="filters" role="group" data-label="filter_label"></div>
         <div class="games body" id="gameList"></div>
       </section>
 
@@ -746,12 +835,10 @@
         hero_h1: "Abhishek Shrestha",
         hero_role: "Game developer in Tokyo. Unity, C#, C++.",
         hero_p: "I spent three years at ChimpVine, where I co-led a game team of nine and shipped 7+ educational games in Unity. Today I build C++20, C# and Python tools in Tokyo, and I also make World of Warcraft addons in Lua. I want to get back to making games full time. JLPT N2.",
-        stats: [
-          ["7+", "educational games shipped"],
-          ["3 years", "making games at ChimpVine"],
-          ["9", "people on the game team I co-led"],
-          ["2", "World of Warcraft addons in Lua"]
-        ],
+        pick_label: "Projects",
+        details: "See details",
+        filter_label: "Filter by language or tool",
+        all: "All",
         games_h: "Games and addons",
         games_sub: "Team and personal projects in Unity, C#, C++ and Lua.",
         built: "What I built",
@@ -940,12 +1027,10 @@
         hero_h1: "アビシェク・<wbr>シュレスタ",
         hero_role: "東京のゲーム開発者。Unity、C#、C++。",
         hero_p: "ChimpVineに3年間在籍し、9名のゲームチームの共同リーダーとして、Unityの教育用ゲームを7本以上開発しました。現在は東京でC++20・C#・Pythonのツールを開発しながら、LuaでWorld of Warcraftのアドオンも制作しています。再びゲーム開発を本業にしたいと考えています。日本語能力試験N2。",
-        stats: [
-          ["7本以上", "教育用ゲームを開発"],
-          ["3年", "ChimpVineでのゲーム開発"],
-          ["9名", "共同リーダーを務めたゲームチーム"],
-          ["2種", "World of Warcraftのアドオンを制作"]
-        ],
+        pick_label: "制作物",
+        details: "詳細を見る",
+        filter_label: "言語・ツールで絞り込む",
+        all: "すべて",
         games_h: "ゲーム・アドオン",
         games_sub: "Unity、C#、C++、Luaによるチーム開発と個人制作です。",
         built: "開発内容",
@@ -1148,8 +1233,8 @@
       return '';
     };
 
-    const game = d => g => `
-      <article class="game ${g.main ? 'main' : ''}">
+    const game = d => (g, i) => `
+      <article class="game ${g.main ? 'main' : ''}" id="game-${i}" style="view-transition-name: game-${i}">
         ${media(g)}
         <div class="info">
           <h3>${g.t}</h3>
@@ -1160,6 +1245,17 @@
           ${g.link ? `<a class="btn" href="${g.link}" target="_blank" rel="noopener">${d.play}</a>` : ''}
         </div>
       </article>`;
+
+    const pickButton = (g, i) => `<button class="pick" type="button" data-i="${i}">${g.t}</button>`;
+
+    const preview = d => (g, i) => `
+      <div class="preview">
+        <p>${g.d}</p>
+        ${tags(g.g)}
+        <a href="#game-${i}">${d.details}</a>
+      </div>`;
+
+    const filterButton = tag => `<button type="button" data-tag="${tag}">${tag || T[document.documentElement.lang].all}</button>`;
 
     const software = p => `
       <article class="item">
@@ -1178,7 +1274,6 @@
         </div>
       </article>`;
 
-    const stat = ([value, label]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
     const skill = ([name, list]) => `<div><dt>${name}</dt><dd>${tags(list)}</dd></div>`;
 
     function render(lang) {
@@ -1190,7 +1285,13 @@
         e.innerHTML = d[e.dataset.t];
       });
 
-      $('stats').innerHTML = each(d.stats, stat);
+      document.querySelectorAll('[data-label]').forEach(e => {
+        e.setAttribute('aria-label', d[e.dataset.label]);
+      });
+
+      $('picker').innerHTML = each(d.games, pickButton)
+        + `<div class="previews">${each(d.games, preview(d))}</div>`;
+      $('filters').innerHTML = each(['', ...FILTERS], filterButton);
       $('gameList').innerHTML = each(d.games, game(d));
       $('expList').innerHTML = each(d.exp, job);
       $('skillList').innerHTML = each(d.skills, skill);
@@ -1199,7 +1300,69 @@
       $('bimList').innerHTML = each(d.bim, software);
       $('courses').innerHTML = each(COURSES, li);
       $('lang').textContent = lang === 'ja' ? 'English' : '日本語';
+
+      pick(picked);
+      setFilter(filter);
     }
+
+    // ---------- Project picker and game filter ----------
+    const FILTERS = ['Unity', 'C#', 'C++', 'Lua', 'Python', 'Blender'];
+    let picked = 0;
+    let filter = '';
+
+    function pick(i) {
+      picked = i;
+      $('picker').querySelectorAll('.pick').forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+      $('picker').querySelectorAll('.preview').forEach((p, n) => p.classList.toggle('on', n === i));
+    }
+
+    function setFilter(tag) {
+      filter = tag;
+      $('filters').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tag === tag));
+      $('gameList').querySelectorAll('.game').forEach(card => {
+        const items = [...card.querySelectorAll('.tags li')];
+        items.forEach(x => x.classList.toggle('match', x.textContent === tag));
+        card.hidden = tag !== '' && !items.some(x => x.textContent === tag);
+      });
+    }
+
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Cards slide to their new places where the browser supports view transitions
+    function changeFilter(tag) {
+      filter = tag;
+      if (!document.startViewTransition || calm.matches) {
+        setFilter(tag);
+        return;
+      }
+      // Always applies the newest choice; fast clicks just skip the animation
+      const change = document.startViewTransition(() => setFilter(filter));
+      change.ready.catch(() => {});
+    }
+
+    $('picker').addEventListener('click', e => {
+      const button = e.target.closest('.pick');
+      if (button) pick(Number(button.dataset.i));
+
+      if (e.target.closest('.preview a')) {
+        setFilter('');
+        const card = $(`game-${picked}`);
+        card.classList.remove('flash');
+        void card.offsetWidth;
+        card.classList.add('flash');
+      }
+    });
+
+    // Preview on hover, for mouse users only
+    $('picker').addEventListener('pointerover', e => {
+      const button = e.target.closest('.pick');
+      if (button && e.pointerType === 'mouse') pick(Number(button.dataset.i));
+    });
+
+    $('filters').addEventListener('click', e => {
+      const button = e.target.closest('button');
+      if (button) changeFilter(button.dataset.tag === filter ? '' : button.dataset.tag);
+    });
 
     // ---------- Language ----------
     // Saved choice first, then browser language or a Tokyo time zone
